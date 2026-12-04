@@ -3,61 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weekly Flashcard Organizer</title>
+    <title>Arrows Stationery PLC | Premium Corporate Office Supplies</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for clean corporate typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header>
-        <h1>Weekly Flashcard Organizer</h1>
+    <!-- Header Section -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <div class="logo">Arrows<span>PLC</span></div>
+            <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+                <a href="#products">Products</a>
+                <a href="#about">About Us</a>
+                <a href="#contact" class="btn-outline">Request an order</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </header>
 
-    <div class="app-container">
-        <aside class="task-pool">
-            <h3>Create Task</h3>
-            <form class="task-form" id="taskForm">
-                <input type="text" id="taskTitle" placeholder="Task Title..." required>
-                <textarea id="taskDesc" placeholder="Details/Notes..." rows="2"></textarea>
-                <button type="submit">Add Flashcard</button>
-            </form>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <h1>Elevate Your Workspace with Premium Corporate Stationery</h1>
+            <p>Reliable supply chains, customized business materials, and professional-grade supplies for modern enterprises.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-primary">Explore Catalog</a>
+                <a href="#contact" class="btn-secondary">Speak to an Account Manager</a>
+            </div>
+        </div>
+    </section>
+    <!-- Products Showcase Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2>Our Corporate Essentials</h2>
+            <p class="section-subtitle">High-quality stationery designed for enterprise efficiency.</p>
             
-            <h3>Task Container</h3>
-            <div class="pool-dropzone" id="poolDropzone">
+            <div class="product-grid">
+                <!-- Product Card 1 -->
+                <div class="product-card">
+                    <img src="images/notebook.jpg" alt="Executive Leather Notebook">
+                    <h3>Executive Leather Notebooks</h3>
+                    <p>Custom-branded options available for corporate gifting and daily office use.</p>
+                    <a href="#contact" class="btn-text">Request Bulk Pricing &rarr;</a>
                 </div>
-        </aside>
 
-        <main class="schedule-grid">
-            <div class="day-column">
-                <h3>Monday</h3>
-                <div class="day-dropzone" data-day="Monday"></div>
-            </div>
-            <div class="day-column">
-                <h3>Tuesday</h3>
-                <div class="day-dropzone" data-day="Tuesday"></div>
-            </div>
-            <div class="day-column">
-                <h3>Wednesday</h3>
-                <div class="day-dropzone" data-day="Wednesday"></div>
-            </div>
-            <div class="day-column">
-                <h3>Thursday</h3>
-                <div class="day-dropzone" data-day="Thursday"></div>
-            </div>
-            <div class="day-column">
-                <h3>Friday</h3>
-                <div class="day-dropzone" data-day="Friday"></div>
-            </div>
-            <div class="day-column">
-                <h3>Saturday</h3>
-                <div class="day-dropzone" data-day="Saturday"></div>
-            </div>
-            <div class="day-column">
-                <h3>Sunday</h3>
-                <div class="day-dropzone" data-day="Sunday"></div>
-            </div>
-        </main>
-    </div>
+                <!-- Product Card 2 -->
+                <div class="product-card">
+                    <img src="images/pens.jpg" alt="Premium Pen Set">
+                    <h3> Writing Instruments</h3>
+                    <p>Smooth-flowing ballpoint and fountain pens tailored for executive sign-offs.</p>
+                    <a href="#contact" class="btn-text">Request Bulk Pricing &rarr;</a>
+                </div>
 
+                <!-- Product Card 3 -->
+                <div class="product-card">
+                    <img src="images/desk-organizer.jpg" alt="Desk Organizer">
+                    <h3> Desk Organizers</h3>
+                    <p>Keep workstations clutter-free with modular, premium steel and wood organizers.</p>
+                    <a href="#contact" class="btn-text">Request Bulk Pricing &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Link -->
     <script src="script.js"></script>
 </body>
 </html>

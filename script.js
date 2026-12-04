@@ -1,68 +1,56 @@
-const taskForm = document.getElementById('taskForm');
-const taskTitle = document.getElementById('taskTitle');
-const taskDesc = document.getElementById('taskDesc');
-const poolDropzone = document.getElementById('poolDropzone');
-const dropzones = document.querySelectorAll('.day-dropzone, .pool-dropzone');
-
-// Form Submit to Create Flashcard
-taskForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+document.addEventListener('DOMContentLoaded', () => {
     
-    createFlashcard(taskTitle.value, taskDesc.value);
+    // 1. Mobile Menu Toggle Functionality
+    const mobileMenuBtn = document.querySelector('#menuToggle');
+    const mainNav = document.querySelector('.main-nav');
+
+    if (mobileMenuBtn && mainNav) {
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenuBtn.getAttribute('aria-expanded') !== 'true';
+            mainNav.classList.toggle('active', isOpen);
+            mobileMenuBtn.classList.toggle('open', isOpen);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.classList.remove('open');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
+    // Close mobile menu when clicking a navigation link
+    const navLinks = document.querySelectorAll('.main-nav a');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mainNav.classList.remove('active');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.classList.remove('open');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+
+    // 2. Interactive Feedback for "Request a Quote" Buttons
+    const quoteButtons = document.querySelectorAll('.btn-outline, .btn-primary, .btn-secondary');
     
-    // Reset form fields
-    taskTitle.value = '';
-    taskDesc.value = '';
-});
-
-// Function to create a Flashcard element
-function createFlashcard(title, description) {
-    const card = document.createElement('div');
-    card.classList.add('flashcard');
-    card.setAttribute('draggable', 'true');
-    
-    // Using setHTMLUnsafe for easy rendering of internal structural elements
-    card.setHTMLUnsafe(`
-        <button class="delete-btn">&times;</button>
-        <h4>${title}</h4>
-        <p>${description}</p>
-    `);
-
-    // Delete Event
-    card.querySelector('.delete-btn').addEventListener('click', () => {
-        card.remove();
+    quoteButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+            // If the button is an anchor link pointing to a section, let it scroll. 
+            // If it's meant to trigger a modal or form, we can handle it here:
+            const href = button.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                // Allows smooth anchor navigation
+                return; 
+            }
+            
+            // Example custom interaction for action buttons
+            console.log("Quote inquiry button clicked.");
+        });
     });
 
-    // Drag Events for the Card
-    card.addEventListener('dragstart', () => {
-        card.classList.add('dragging');
-    });
-
-    card.addEventListener('dragend', () => {
-        card.classList.remove('dragging');
-    });
-
-    // Put it in the main task container initially
-    poolDropzone.appendChild(card);
-}
-
-// Setup Dropzone Events
-dropzones.forEach(zone => {
-    zone.addEventListener('dragover', (e) => {
-        e.preventDefault(); // Required to allow dropping cards
-        zone.classList.add('hovered');
-    });
-
-    zone.addEventListener('dragleave', () => {
-        zone.classList.remove('hovered');
-    });
-
-    zone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        zone.classList.remove('hovered');
-        const draggingCard = document.querySelector('.dragging');
-        if (draggingCard) {
-            zone.appendChild(draggingCard);
-        }
-    });
+    // 3. Simple Dynamic Greeting or Notification in Console
+    console.log("Apex Stationery PLC Front-End Initialized Successfully.");
 });
